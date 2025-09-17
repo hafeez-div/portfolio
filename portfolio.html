@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <span>Hafeezu rrahman</span>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portfolio.html" class="active">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="portfolio">
+      <div class="portfolio-header">
+        <h1>Explore my journey through <span class="gradient-text">projects</span>, certifications, and learnings.</h1>
+        <p>Each section showcases milestones in my continuous learning path.</p>
+      </div>
+
+      <div class="portfolio-tabs" role="tablist">
+        <button class="tab active" data-tab="projects"><i class="fas fa-diagram-project"></i> Projects</button>
+        <button class="tab" data-tab="certs"><i class="fas fa-certificate"></i> Certificates</button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="portfolio-grid" id="projects" role="tabpanel">
+        <article class="card">
+          <div class="card-thumb thumb-1"></div>
+          <div class="card-body">
+            <h3 class="card-title">Aritmatika Solver</h3>
+            <p class="card-text">A tool that helps students learn and solve arithmetic problems with clean UI and quick results.</p>
+            <div class="card-actions">
+              <a href="#" class="btn btn-primary btn-sm">Live Demo</a>
+              <a href="#" class="btn btn-secondary btn-sm">Source</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb thumb-2"></div>
+          <div class="card-body">
+            <h3 class="card-title">AutoChat - Discord</h3>
+            <p class="card-text">An automation bot to moderate and enhance server interactions seamlessly.</p>
+            <div class="card-actions">
+              <a href="#" class="btn btn-primary btn-sm">Live Demo</a>
+              <a href="#" class="btn btn-secondary btn-sm">Source</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb thumb-3"></div>
+          <div class="card-body">
+            <h3 class="card-title">Portfolio Website</h3>
+            <p class="card-text">A responsive personal website showcasing skills, work, and contact details.</p>
+            <div class="card-actions">
+              <a href="#" class="btn btn-primary btn-sm">Live Demo</a>
+              <a href="#" class="btn btn-secondary btn-sm">Source</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Certificates Grid -->
+      <div class="portfolio-grid hidden" id="certs" role="tabpanel">
+        <article class="card">
+          <div class="card-thumb">
+            <img src="images/cert-networking-basics.png" alt="Cisco Networking Basics Certificate" class="cert-image" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Cisco Networking Academy: Networking Basics</h3>
+            <p class="card-text">Awarded to Hafeezu rrahman on 09 Aug 2025.</p>
+            <div class="card-actions">
+              <a href="images/cert-networking-basics.png" target="_blank" class="btn btn-primary btn-sm">View</a>
+              <a href="images/cert-networking-basics.png" download class="btn btn-secondary btn-sm">Download</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Simple tab switcher
+    document.addEventListener('DOMContentLoaded', function () {
+      const tabs = document.querySelectorAll('.portfolio .tab');
+      const panels = {
+        projects: document.getElementById('projects'),
+        certs: document.getElementById('certs')
+      };
+
+      tabs.forEach(tab => tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.getAttribute('data-tab');
+        Object.values(panels).forEach(p => p.classList.add('hidden'));
+        panels[target].classList.remove('hidden');
+      }));
+    });
+  </script>
+</body>
+</html>
